@@ -1,0 +1,183 @@
+:root {
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-active: #1E40AF;
+  --canvas: #F4F7FC;
+  --surface: #FFFFFF;
+  --border-soft: #E8EEF7;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: #0F172A;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.004em;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.pb-safe {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Soft-depth elevation tokens */
+.card-soft {
+  box-shadow: 0 4px 20px -4px rgba(37, 99, 235, 0.06);
+}
+
+.hero-shadow {
+  box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.36);
+}
+
+.nav-float-shadow {
+  box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(37, 99, 235, 0.1);
+}
+
+/* iOS Frosted / Liquid Glass material & tactile spring */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+.ios-spring {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease,
+    flex-grow 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.canvas-ambient {
+  background-color: #F4F7FC;
+  background-image:
+    radial-gradient(60% 38% at 18% 0%, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0) 70%),
+    radial-gradient(50% 34% at 85% 4%, rgba(56, 189, 248, 0.06) 0%, rgba(56, 189, 248, 0) 70%);
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Display / Heading typography: Plus Jakarta Sans */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.015em;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.012em;
+}
+
+/* Form controls default ke Inter agar nyaman dibaca & diketik */
+input,
+textarea,
+select {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Angka skor, persentase, KKTP, kode TP */
+.num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+.anim-panel-in {
+  animation: panelIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-stagger-item {
+  animation: staggerIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
